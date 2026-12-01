@@ -58,12 +58,13 @@ def calcul_ecart_sexe(employes):
     #moy_f = salaire_moyen_condition('employes', 'sexe', 'F')
     # ligne corrigée : retrait des guillemets 
     moy_f = salaire_moyen_condition(employes, 'sexe', 'F')
-    # branchement conditionnel ajouté
+    # branchement conditionnel ajouté permet de traiter le cas où un seul sexe
+    # est présent
     if moy_h == None or moy_f == None:
         return None
     #return moy_h - moy_f
-    # ligne corrigée
-    return 
+    # ligne corrigée : formule correcte
+    return (moy_h - moy_f) / moy_h * 100
 
 
 def test_calcul_ecart_sexe():
