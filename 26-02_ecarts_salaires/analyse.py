@@ -55,8 +55,23 @@ def calcul_ecart_sexe(employes):
     """Renvoie l'écart de salaire en pourcentage pour les femmes par rapport
     aux hommes."""
     moy_h = salaire_moyen_condition(employes, 'sexe', 'M')
-    moy_f = salaire_moyen_condition('employes', 'sexe', 'F')
-    return moy_h - moy_f
+    #moy_f = salaire_moyen_condition('employes', 'sexe', 'F')
+    # ligne corrigée : retrait des guillemets 
+    moy_f = salaire_moyen_condition(employes, 'sexe', 'F')
+    # branchement conditionnel ajouté
+    if moy_h == None or moy_f == None:
+        return None
+    #return moy_h - moy_f
+    # ligne corrigée
+    return 
+
+
+def test_calcul_ecart_sexe():
+    assert calcul_ecart_sexe([]) == None
+    assert calcul_ecart_sexe(donnees.femmes) == None
+    assert calcul_ecart_sexe(donnees.hommes) == None
+    e = donnees.employes
+    assert calcul_ecart_sexe(e) >= 0 and calcul_ecart_sexe(e) <= 100
 
 
 # Attribution d'un premier salaire après embauche par les k plus proches
