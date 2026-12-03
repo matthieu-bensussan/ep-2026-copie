@@ -19,7 +19,9 @@ class BoutiqueSmoothie:
     def smoothie_possible(self, nom_smoothie):
         """Renvoie True si le smoothie peut être préparé avec les fruits
         disponibles, False sinon."""
-        pass  # à remplacer par le code la méthode
+        # 1. On récupère la liste de fruits du smoothie (sa recette).
+        fruits_smoothie = self.db_smoothies[nom_smoothie]
+        # 2. On vérifie chacun de ces fruits est disponible dans la boutique.
 
     ##### QUESTION 2 ##########################################################
     def liste_smoothies_possibles(self):
