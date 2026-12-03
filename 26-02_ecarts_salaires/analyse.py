@@ -89,7 +89,8 @@ def sexe_vers_entier(e):
 def distance(e1, e2):
     """Renvoie la mesure de distance entre deux personnes."""
     s = 0
-    s = s + (sexe_vers_entier(e1) - sexe_vers_entier(e2))**2
+    # La variable "sexe" n'est pas pertinente pour le calcul de la distance.
+    #s = s + (sexe_vers_entier(e1) - sexe_vers_entier(e2))**2
     s = s + (e1['experience'] - e2['experience'])**2
     s = s + (e1['etudes'] - e2['etudes'])**2
     return sqrt(s)
@@ -124,9 +125,17 @@ def salaire_par_proximite(employes, e):
 
 # si ce fichier de programme est directement exécuté
 if __name__ == '__main__':
-    e = donnees_completes.employes
-    # question 1.
+    emps = donnees_completes.employes
+    print("Question 1.")
     print('Salaire moyen des femmes :')
-    print(salaire_moyen_condition(e, 'sexe', 'F'))
+    print(salaire_moyen_condition(emps, 'sexe', 'F'))
     print('Salaire moyen des hommes :')
-    print(salaire_moyen_condition(e, 'sexe', 'M'))
+    print(salaire_moyen_condition(emps, 'sexe', 'M'))
+    print()
+    print("Question 4.")
+    e1 = {'experience': 3, 'etudes': 3, 'sexe': 'F'}
+    e2 = {'experience': 3, 'etudes': 3, 'sexe': 'M'}
+    print("Salaire de l'employé femme :")
+    print(salaire_par_proximite(emps, e1))
+    print("Salaire de l'employé homme :")
+    print(salaire_par_proximite(emps, e2))
