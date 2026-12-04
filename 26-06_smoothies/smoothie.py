@@ -19,24 +19,48 @@ class BoutiqueSmoothie:
     def smoothie_possible(self, nom_smoothie):
         """Renvoie True si le smoothie peut être préparé avec les fruits
         disponibles, False sinon."""
-        # 1. On récupère la liste de fruits du smoothie (sa recette).
+        # 1. On vérifie que le smoothie fait partie de la BD des smoothies.
+        if nom_smoothie not in self.db_smoothies:
+            return False
+        # 2. On récupère la liste de fruits du smoothie (sa recette).
         fruits_smoothie = self.db_smoothies[nom_smoothie]
-        # 2. On vérifie chacun de ces fruits est disponible dans la boutique.
+        # 3. On vérifie que chacun de ces fruits est disponible dans la
+        # boutique.
+        for fruit in fruits_smoothie:
+            # si le fruit n'est pas disponible dans la boutique,
+            if fruit not in self.liste_fruits_disponibles:
+                return False
+        # 4. Si tous les fruits du smoothie sont disponibles
+        return True
 
     ##### QUESTION 2 ##########################################################
     def liste_smoothies_possibles(self):
         """Renvoie la liste des smoothies pouvant être préparés avec les
         fruits disponibles."""
-        pass  # à remplacer par le code la méthode
+        res = []
+        # On parcourt les noms des smoothies de la BDD de smoothies.
+        for nom_smoothie in self.db_smoothies:
+            # Si le smoothie est possible,
+            if self.smoothie_possible(nom_smoothie):
+                # on l'ajoute à la liste des smoothies possibles.
+                #res.append(nom_smoothie) # syntaxe alternative
+                res += [nom_smoothie]
+        return res
 
     ##### QUESTION 3 ##########################################################
     def score_proximité(self, nom1, nom2):
         """Renvoie le nombre de fruits communs entre deux smoothies."""
+        # compteur comptant le nombre de fruits communs aux deux smoothies
         nb = 0
+        # On récupère la liste de fruits de chaque smoothie.
         fruits1 = self.db_smoothies[nom1]
         fruits2 = self.db_smoothies[nom2]
+        # On parcourt la liste des fruits du smoothie 1.
         for fruit in fruits1:
+            # On vérifie pour chaque fruit s'il est présent dans la liste des
+            # fruits du smoothie 2.
             if fruit in fruits2:
+                # Si oui, on incrémente le compteur.
                 nb += 1
         return nb
 
@@ -77,6 +101,7 @@ def test_smoothie_possible():
         ["Mangue", "Ananas", "Banane", "Fraise", "Citron"])
     assert boutique.smoothie_possible("Tropical") == True
     assert boutique.smoothie_possible("Rouge") == False
+    assert boutique.smoothie_possible("rouge") == False
 
 
 def test_liste_smoothies_possibles():
@@ -95,8 +120,19 @@ def test_liste_smoothies_possibles():
 
 
 def test_score_proximité():
-    # À compléter
-    pass
+    # On crée une boutique.
+    boutique = BoutiqueSmoothie(
+            ["Mangue", "Ananas", "Banane", "Fraise", "Citron"])
+    # On teste la méthode score_proximité sur cette boutique.
+    # assert appel == resultat attendu
+    # zéro fruit commun
+    assert boutique.score_proximité("Tropical", "Rouge") == 0
+    # 1 fruit commun
+    assert boutique.score_proximité("Tropical citron", "Vert citron") == 1
+    # 2 fruits communs
+    assert boutique.score_proximité("Tropical", "Tropical citron") == 2
+    # 3 fruits communs
+    assert boutique.score_proximité("Tropical", "Tropical") == 3
 
 
 def test_plus_proche_possible():
