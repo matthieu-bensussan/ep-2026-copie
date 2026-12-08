@@ -70,9 +70,15 @@ class BoutiqueSmoothie:
         d'égalité, reenvoie le premier trouvé."""
         max_communs = 0
         smoothie_proche = None
-        for nom_smoothie in self.db_smoothies:
+        #for nom_smoothie in self.db_smoothies:
+        # Il fallait parcourir uniquement les smoothies que l'on peut préparer
+        # avec les fruits de la boutique.
+        for nom_smoothie in self.liste_smoothies_possibles():
             nb_communs = self.score_proximité(nom_smoothie_ref, nom_smoothie)
-            if nb_communs > max_communs:
+            #if nb_communs > max_communs:
+            # Il fallait se prémunir de l'autocomparaison : compter le nombre
+            # de fruits communs d'un smoothie avec lui même.
+            if nb_communs > max_communs and nom_smoothie != nom_smoothie_ref:
                 max_communs = nb_communs
                 smoothie_proche = nom_smoothie
         return smoothie_proche
@@ -150,3 +156,9 @@ def test_plus_proche_possible():
 # QUESTION 5  (code à écrire ci-dessous)                                      #
 ###############################################################################
 
+# Si ce programme est exécuté en tant que programme principal (directement).
+if __name__ == '__main__':
+    boutique = BoutiqueSmoothie([
+        "Mangue", "Ananas", "Banane", "Fraise", "Citron", "Kiwi", "Pomme verte"
+    ])
+    boutique.affichage_possibles()
